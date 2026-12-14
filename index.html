@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eagles Stats</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <img class="team-logo" src="./images/toronto_eagles.webp" alt="Eagles Logo" />
+        <div class="brand-text">
+          <h1 id="page-title">Eagles Stats</h1>
+          <p id="page-subtitle" class="subtitle">U14A (2013)</p>
+        </div>
+      </div>
+      <button type="button" id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel">
+        <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="menu-backdrop" class="menu-backdrop" hidden></div>
+  <nav id="menu-panel" class="menu-panel" aria-label="Statistics Views" hidden>
+    <button type="button" class="menu-item active" data-tab="playerSeasonTotals">Season Totals</button>
+    <button type="button" class="menu-item" data-tab="gameDetails">Game Details</button>
+    <button type="button" class="menu-item" data-tab="scoring">Scoring</button>
+    <button type="button" class="menu-item" data-tab="specialTeams">Special Teams</button>
+    <button type="button" class="menu-item" data-tab="goalies">Goalies</button>
+    <button type="button" class="menu-item" data-tab="summary">Summary</button>
+    <button type="button" class="menu-item" data-tab="coachesCorner"><span class="cc-tab-inner"><img src="/images/glass-of-milk.png" alt="" class="cc-tab-icon cc-tab-icon-left" aria-hidden="true" /><span class="cc-tab-label">Coach's Corner</span><img src="/images/honey-pot.png" alt="" class="cc-tab-icon cc-tab-icon-right" aria-hidden="true" /></span></button>
+  </nav>
+
+  <main class="container">
+    <section id="summary-cards" class="cards-grid" aria-label="Team Summary KPIs"></section>
+
+<div class="scope-bar" role="group" aria-label="Game Type Toggles">
+      <div class="scope-toggle-item">
+        <span class="scope-toggle-label">Regular</span>
+        <button
+          type="button"
+          class="scope-switch is-on"
+          data-scope="regular"
+          role="switch"
+          aria-checked="true"
+          aria-label="Regular"
+        >
+          <span class="scope-switch-knob" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="scope-toggle-item">
+        <span class="scope-toggle-label">Playoffs</span>
+        <button
+          type="button"
+          class="scope-switch"
+          data-scope="playoffs"
+          role="switch"
+          aria-checked="false"
+          aria-label="Playoffs"
+        >
+          <span class="scope-switch-knob" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="scope-toggle-item">
+        <span class="scope-toggle-label">Tourneys</span>
+        <button
+          type="button"
+          class="scope-switch"
+          data-scope="tourneys"
+          role="switch"
+          aria-checked="false"
+          aria-label="Tourneys"
+        >
+          <span class="scope-switch-knob" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="scope-toggle-item">
+        <span class="scope-toggle-label">All Games</span>
+        <button
+          type="button"
+          class="scope-switch"
+          data-scope="all"
+          role="switch"
+          aria-checked="false"
+          aria-label="All Games"
+        >
+          <span class="scope-switch-knob" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="view-title" class="view-title" aria-live="polite">Season Totals</div>
+
+    <nav class="tab-bar" role="tablist" aria-label="Statistics Views">
+      <button class="tab-btn active" data-tab="playerSeasonTotals" role="tab" aria-selected="true">Season Totals</button>
+      <button class="tab-btn" data-tab="gameDetails" role="tab" aria-selected="false">Game Details</button>
+      <button class="tab-btn" data-tab="scoring" role="tab" aria-selected="false">Scoring</button>
+      <button class="tab-btn" data-tab="specialTeams" role="tab" aria-selected="false">Special Teams</button>
+      <button class="tab-btn" data-tab="goalies" role="tab" aria-selected="false">Goalies</button>
+      <button class="tab-btn" data-tab="summary" role="tab" aria-selected="false">Summary</button>
+      <button class="tab-btn" data-tab="coachesCorner" role="tab" aria-selected="false">Coach's Corner</button>
+    </nav>
+
+    <div class="controls-row">
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="Filter rows..."
+        aria-label="Filter rows"
+      />
+      <div id="row-count" class="row-count"></div>
+    </div>
+
+    <div id="status-banner" class="status-banner hidden" role="alert"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead id="table-head"></thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
