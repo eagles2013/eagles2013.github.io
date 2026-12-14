@@ -38,7 +38,7 @@ except ImportError:  # Gemini is optional - fallback text is generated without i
 TEAM_NAME = "Eagles"
 SUBTITLE = "U14A (2013)"
 # Paste your Google Sheet ID here (the long code in the sheet URL between /d/ and /edit), or set a SPREADSHEET_ID secret.
-DEFAULT_SPREADSHEET_ID = "PASTE_YOUR_SPREADSHEET_ID_HERE"
+DEFAULT_SPREADSHEET_ID = "1NCwKxxqXPA8pHnQqpo1jyRa-LIwcVZrwlznVkEvCsek"
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 ENCRYPTION_ITERATIONS = 250000
 
