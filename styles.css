@@ -462,7 +462,7 @@ tbody tr[data-player="8"] td:first-child,
 tbody tr[data-player="13"] td:first-child,
 tbody tr[data-player="22"] td:first-child,
 tbody tr[data-player="40"] td:first-child {
-  box-shadow: inset 4px 0 0 #1d4ed8;
+  box-shadow: inset 4px 0 0 #9aa3b2;
 }
 
 tbody tr:hover {
@@ -1024,7 +1024,7 @@ table.game-subtable tbody tr[data-player="8"] td:first-child,
 table.game-subtable tbody tr[data-player="13"] td:first-child,
 table.game-subtable tbody tr[data-player="22"] td:first-child,
 table.game-subtable tbody tr[data-player="40"] td:first-child {
-  box-shadow: inset 4px 0 0 #1d4ed8;
+  box-shadow: inset 4px 0 0 #9aa3b2;
 }
 
 .subtable-empty {
@@ -1890,7 +1890,7 @@ table.special-teams-mini-table td.st-label-cell {
   tbody tr[data-player="13"] td:first-child,
   tbody tr[data-player="22"] td:first-child,
   tbody tr[data-player="40"] td:first-child {
-    background-image: linear-gradient(to right, #1d4ed8 3px, transparent 3px);
+    background-image: linear-gradient(to right, #9aa3b2 3px, transparent 3px);
   }
 }
 
@@ -2229,19 +2229,3 @@ tr.game-expand-row > td.game-expand-cell { background: #f7f8fa; }
 .menu-item.active:hover { background: var(--yellow-bright); }
 
 .table-wrap { box-shadow: 0 1px 3px rgba(29, 33, 41, 0.06); }
-
-/* Defence rows: darker grey than the page background (#f1f3f6), so defenders stand out */
-tbody tr[data-player="3"] > td,
-tbody tr[data-player="6"] > td,
-tbody tr[data-player="8"] > td,
-tbody tr[data-player="13"] > td,
-tbody tr[data-player="22"] > td,
-tbody tr[data-player="40"] > td,
-table.game-subtable tbody tr[data-player="3"] > td,
-table.game-subtable tbody tr[data-player="6"] > td,
-table.game-subtable tbody tr[data-player="8"] > td,
-table.game-subtable tbody tr[data-player="13"] > td,
-table.game-subtable tbody tr[data-player="22"] > td,
-table.game-subtable tbody tr[data-player="40"] > td {
-  background-color: #d3d8e0;
-}
