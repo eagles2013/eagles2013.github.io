@@ -2862,3 +2862,8 @@ table.app-mini-table th.sorted-col { background: var(--app-red); color: #ffffff;
 .mini-arrow { font-size: 0.6rem; margin-left: 0.15rem; }
 .cv-goalno { font-size: 0.95rem; font-weight: 600; color: #aab1bd; }
 .cv-sub + .cv-sub { margin-top: 0.15rem; }
+
+/* Summary cards: SHOTS / FACEOFFS titles centred, difference pill right after the title */
+.game-cards[data-view="summary"] .cmp-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.game-cards[data-view="summary"] .cmp-head > span:first-child { grid-column: 2; text-align: center; }
+.game-cards[data-view="summary"] .cmp-head > .diff-chip { grid-column: 3; justify-self: start; margin-left: 0.4rem; }
