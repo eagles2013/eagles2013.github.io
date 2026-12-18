@@ -2488,8 +2488,7 @@ function renderGameCardsView() {
           <div class="gcard-team">${bigLogoHtml(r.vs)}<span>${escapeHtml(titleCase(r.vs))}</span></div>
         </div>
         <div class="gcard-foot">
-          <span>${plural(f.length + a.length, "goal")}</span>
-          ${clips ? `<span class="gcard-clips">${ICONS.play}${plural(clips, "clip")}</span>` : ""}
+          ${clips ? `<span class="gcard-clips">${ICONS.play}${plural(clips, "goal clip")}</span>` : `<span>No goal clips</span>`}
           <span class="gcard-chev">${ICONS.next}</span>
         </div>
       </button>`;
