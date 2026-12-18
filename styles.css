@@ -2860,3 +2860,5 @@ img.cc-clip-img[src*="youtube-play"] { object-fit: contain; border-radius: 4px; 
 table.app-mini-table th[data-mini-sort] { cursor: pointer; user-select: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
 table.app-mini-table th.sorted-col { background: var(--app-red); color: #ffffff; }
 .mini-arrow { font-size: 0.6rem; margin-left: 0.15rem; }
+.cv-goalno { font-size: 0.95rem; font-weight: 600; color: #aab1bd; }
+.cv-sub + .cv-sub { margin-top: 0.15rem; }

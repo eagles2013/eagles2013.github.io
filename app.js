@@ -2343,6 +2343,9 @@ function segmentedHtml(name, items, active) {
 
 /* ---- Goals ---- */
 function goalItemFromRow(r, side) {
+  // Goal number within this game for this side (the Nth GoalsFor / GoalsAgainst row of the game).
+  const sameGame = ((side === "for" ? state.data?.goalsFor : state.data?.goalsAgainst) || []).filter((x) => x.game === r.game);
+  const goalNo = sameGame.indexOf(r) + 1 || null;
   const byNum = (a, b) => (Number(a) || 999) - (Number(b) || 999) || a.localeCompare(b);
   const fwd = ["forward1", "forward2", "forward3"].map((k) => cleanNum(r[k])).filter(Boolean).sort(byNum);
   const def = ["defence1", "defence2"].map((k) => cleanNum(r[k])).filter(Boolean).sort(byNum);
@@ -2356,6 +2359,7 @@ function goalItemFromRow(r, side) {
     scorer: side === "for" ? cleanNum(r.goal) : "",
     assists: side === "for" ? [r.assist1, r.assist2].map(cleanNum).filter(Boolean) : [],
     onIce,
+    goalNo,
     onIceF: fwd,
     onIceD: def,
     clipUrl: safeClipUrl(r.clipUrl)
@@ -2657,7 +2661,7 @@ function renderGoalieCards(c) {
       <button type="button" class="sum-card" data-open-game="${escapeHtml(r.game)}">
         <div class="sum-top">
           <span class="gcard-id">${gameCellHtml(r.game)}</span>
-          <span class="sum-opp">${bigLogoHtml(r.opponent, "sm")}<span>vs ${escapeHtml(titleCase(r.opponent))}</span></span>
+          <span class="sum-opp"><span>vs ${escapeHtml(titleCase(r.opponent))}</span>${bigLogoHtml(r.opponent, "sm", true)}</span>
           <span class="sum-res">${resultChipHtml(r.result)}<b>${escapeHtml(r.score)}</b></span>
         </div>
         ${lines || `<p class="app-empty sm">No goalie stats recorded.</p>`}
@@ -2868,9 +2872,17 @@ function openClipViewer(clips, start = 0) {
     stage.replaceChildren(frame);
     open.href = g.clipUrl;
     count.textContent = clips.length > 1 ? `Goal ${i + 1} of ${clips.length}` : "Goal clip";
-    caption.innerHTML = `
-      <div class="cv-line"><span class="goal-badge badge-${g.type.toLowerCase()}">${g.type}</span><strong>${escapeHtml(goalWho(g))}</strong></div>
-      <div class="cv-sub">${escapeHtml(goalAssists(g))} · ${escapeHtml(displayGameId(g.game))} vs ${escapeHtml(titleCase(g.opp))}</div>`;
+    const no = g.goalNo ? ` ${g.goalNo}` : "";
+    const gameLine = `${escapeHtml(displayGameId(g.game))} vs ${escapeHtml(titleCase(g.opp))}`;
+    caption.innerHTML =
+      g.side === "for"
+        ? `
+      <div class="cv-line"><span class="goal-badge badge-${g.type.toLowerCase()}">${g.type}</span><strong>${escapeHtml(goalWho(g))}</strong><span class="cv-goalno">(${escapeHtml(teamName())} goal${no})</span></div>
+      <div class="cv-sub">${escapeHtml(goalAssists(g))}</div>
+      <div class="cv-sub">${gameLine}</div>`
+        : `
+      <div class="cv-line"><span class="goal-badge badge-${g.type.toLowerCase()}">${g.type}</span><strong>${escapeHtml(titleCase(g.opp))} goal${no}</strong></div>
+      <div class="cv-sub">Against · ${gameLine}</div>`;
     prev.disabled = i === 0;
     next.disabled = i === clips.length - 1;
     dots.innerHTML = clips.length > 1 ? clips.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("") : "";
