@@ -2674,7 +2674,7 @@ table.app-mini-table tr.is-absent td { color: #b5bcc7; }
   font-size: 1.8rem;
   font-weight: 800;
 }
-.pp-num.is-d { background: #4b5563; }
+.pp-num.is-d { background: var(--app-red); }
 .pp-pos { font-weight: 800; font-size: 1.1rem; color: var(--app-ink); }
 .pp-sub { font-size: 0.82rem; color: var(--app-muted); }
 .pp-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-top: 0.7rem; }
@@ -2855,3 +2855,8 @@ img.cc-clip-img[src*="youtube-play"] { object-fit: contain; border-radius: 4px; 
 /* Player profile on-ice pills: all grey, assisters circled */
 .goal-ice.circle-assists .ice-chip.is-assist { background: #eceff3; color: #4b5563; box-shadow: inset 0 0 0 1.5px var(--app-red); }
 .goal-ice.circle-assists .ice-chip.is-assist { box-shadow: inset 0 0 0 1.5px #4b5563; color: #374151; }
+
+/* Sortable per-game player tables */
+table.app-mini-table th[data-mini-sort] { cursor: pointer; user-select: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+table.app-mini-table th.sorted-col { background: var(--app-red); color: #ffffff; }
+.mini-arrow { font-size: 0.6rem; margin-left: 0.15rem; }

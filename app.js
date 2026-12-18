@@ -2688,21 +2688,42 @@ const PLAYER_VIEWS = {
   faceoffs: { cols: [["fow", "FOW"], ["fol", "FOL"], ["fot", "FOT"], ["foPct", "FO%"]], sort: "fow" }
 };
 
-function miniTableHtml(rows, view) {
+// Compact per-game player table. Every column header sorts (tap again to flip the order).
+// Faceoffs only lists players who took at least one faceoff.
+function miniTableHtml(rows, view, sortKey, asc) {
   const v = PLAYER_VIEWS[view] || PLAYER_VIEWS.scoring;
-  const num = (x) => Number(x) || 0;
-  const sorted = [...rows].sort(
-    (a, b) => (a.absent ? 1 : 0) - (b.absent ? 1 : 0) || num(b[v.sort]) - num(a[v.sort]) || num(b.pts) - num(a.pts) || compareVals(a.player, b.player, true)
-  );
+  const key = sortKey || v.sort;
+  const dirAsc = typeof asc === "boolean" ? asc : key === "player";
+  const val = (r, k) => {
+    const n = parseSortableNumber(k === "player" ? cleanNum(r[k]) : r[k]);
+    return Number.isNaN(n) ? -Infinity : n;
+  };
+  let list = [...rows];
+  if (view === "faceoffs") list = list.filter((r) => !r.absent && (Number(r.fot) || 0) > 0);
+  if (!list.length) {
+    return `<p class="app-empty">${view === "faceoffs" ? "No faceoffs recorded for this game." : "No player stats recorded."}</p>`;
+  }
+  list.sort((a, b) => {
+    if (a.absent !== b.absent) return a.absent ? 1 : -1;
+    const d = dirAsc ? val(a, key) - val(b, key) : val(b, key) - val(a, key);
+    return d || val(b, "pts") - val(a, "pts") || val(a, "player") - val(b, "player");
+  });
+  const cols = [["player", "#"], ...v.cols];
+  const head = cols
+    .map(([k, l]) => {
+      const on = k === key;
+      return `<th data-mini-sort="${k}"${on ? ' class="sorted-col"' : ""}>${l}${on ? `<span class="mini-arrow">${dirAsc ? "▲" : "▼"}</span>` : ""}</th>`;
+    })
+    .join("");
   return `
     <div class="app-mini-wrap">
-      <table class="game-subtable app-mini-table">
-        <thead><tr><th>#</th>${v.cols.map(([k, l]) => `<th${k === v.sort ? ' class="sorted-col"' : ""}>${l}</th>`).join("")}</tr></thead>
-        <tbody>${sorted
+      <table class="game-subtable app-mini-table" data-view="${view}" data-sort="${key}" data-asc="${dirAsc}">
+        <thead><tr>${head}</tr></thead>
+        <tbody>${list
           .map((r) => {
             const n = cleanNum(r.player);
-            return `<tr data-player="${escapeHtml(n)}"${r.absent ? ' class="is-absent"' : ""}><td>${escapeHtml(n)}</td>${v.cols
-              .map(([k]) => `<td${k === v.sort ? ' class="sorted-col"' : ""}>${escapeHtml(r[k] ?? "")}</td>`)
+            return `<tr data-player="${escapeHtml(n)}"${r.absent ? ' class="is-absent"' : ""}>${cols
+              .map(([k]) => `<td${k === key ? ' class="sorted-col"' : ""}>${escapeHtml(k === "player" ? n : r[k] ?? "")}</td>`)
               .join("")}</tr>`;
           })
           .join("")}</tbody>
@@ -2788,6 +2809,18 @@ function openGameSheet(gameId) {
     }
   });
   layer._clips = clips;
+
+  // Sort the Players tables by tapping a column header.
+  layer.addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-mini-sort]");
+    if (!th) return;
+    const table = th.closest("table.app-mini-table");
+    const box = th.closest(".pv-table");
+    if (!table || !box) return;
+    const key = th.dataset.miniSort;
+    const asc = table.dataset.sort === key ? table.dataset.asc !== "true" : key === "player";
+    box.innerHTML = miniTableHtml(getGamePlayerRows(state.data, gameId), table.dataset.view, key, asc);
+  });
 }
 
 /* ---- In-site goal clip player ---- */
