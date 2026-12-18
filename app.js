@@ -2700,6 +2700,9 @@ function miniTableHtml(rows, view, sortKey, asc) {
   };
   let list = [...rows];
   if (view === "faceoffs") list = list.filter((r) => !r.absent && (Number(r.fot) || 0) > 0);
+  // Scoring / Shots: if every number in the table is 0 (or blank), show a message instead.
+  const allZero = view !== "faceoffs" && list.every((r) => v.cols.every(([k]) => !(Number(String(r[k] ?? "").replace("%", "")) || 0)));
+  if (list.length && allZero) return `<p class="app-empty">No stats recorded for this game.</p>`;
   if (!list.length) {
     return `<p class="app-empty">${view === "faceoffs" ? "No faceoffs recorded for this game." : "No player stats recorded."}</p>`;
   }
