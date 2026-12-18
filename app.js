@@ -2563,7 +2563,7 @@ function renderSummaryCards(c) {
       <button type="button" class="sum-card" data-open-game="${escapeHtml(g.game)}">
         <div class="sum-top">
           <span class="gcard-id">${gameCellHtml(g.game)}</span>
-          <span class="sum-opp">${bigLogoHtml(g.opponent, "sm", true)}<span>vs ${escapeHtml(titleCase(g.opponent))}</span></span>
+          <span class="sum-opp"><span>vs ${escapeHtml(titleCase(g.opponent))}</span>${bigLogoHtml(g.opponent, "sm", true)}</span>
           <span class="sum-res">${resultChipHtml(result)}<b>${escapeHtml(score)}</b></span>
         </div>
         ${compareBarHtml("Shots", pairNums(g.shots), g.shotsDiff)}
