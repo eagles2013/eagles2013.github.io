@@ -2708,7 +2708,7 @@ function miniTableHtml(rows, view, sortKey, asc) {
   const allZero = view !== "faceoffs" && list.every((r) => v.cols.every(([k]) => !(Number(String(r[k] ?? "").replace("%", "")) || 0)));
   if (list.length && allZero) return `<p class="app-empty">No stats recorded for this game.</p>`;
   if (!list.length) {
-    return `<p class="app-empty">${view === "faceoffs" ? "No faceoffs recorded for this game." : "No player stats recorded."}</p>`;
+    return `<p class="app-empty">${view === "faceoffs" ? "No stats recorded for this game." : "No player stats recorded."}</p>`;
   }
   list.sort((a, b) => {
     if (a.absent !== b.absent) return a.absent ? 1 : -1;
@@ -2774,7 +2774,7 @@ function gameNotesHtml(gameId) {
 
 function gameGoalsHtml(items, opp, clips) {
   const { f, a } = items;
-  if (!f.length && !a.length) return `<p class="app-empty">No goals recorded for this game.</p>`;
+  if (!f.length && !a.length) return `<p class="app-empty">No stats recorded for this game.</p>`;
   const card = (g) => goalCardHtml(g, clips.indexOf(g));
   return `
     ${playAllHtml(clips)}
